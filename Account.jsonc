@@ -1,0 +1,95 @@
+{
+  "name": "Account",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "withdrawal_pin_hash": {
+      "type": "string"
+    },
+    "main_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "signal_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "btc_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "holdings": {
+      "type": "object",
+      "default": {}
+    },
+    "referral_code": {
+      "type": "string"
+    },
+    "referred_by": {
+      "type": "string"
+    },
+    "signals_used": {
+      "type": "number",
+      "default": 0
+    },
+    "last_spin": {
+      "type": "string"
+    },
+    "last_salary": {
+      "type": "string"
+    },
+    "last_signal": {
+      "type": "string"
+    },
+    "levels_claimed": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

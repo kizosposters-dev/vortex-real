@@ -1,0 +1,89 @@
+{
+  "name": "DepositRequest",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "trc20",
+        "bep20"
+      ],
+      "enumColors": [
+        "red",
+        "yellow"
+      ]
+    },
+    "network_label": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "tx_hash": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "transaction_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "network",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
